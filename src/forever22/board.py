@@ -173,7 +173,8 @@ def card_runs(conn, card_id: str, limit: int = 20) -> list[dict]:
 
 def last_runs(conn) -> dict[str, dict]:
     rows = conn.execute(
-        "SELECT DISTINCT ON (card_id) * FROM card_runs ORDER BY card_id, started_at DESC"
+        """SELECT * FROM card_runs r WHERE started_at =
+           (SELECT MAX(started_at) FROM card_runs WHERE card_id = r.card_id)"""
     ).fetchall()
     return {r["card_id"]: r for r in rows}
 
