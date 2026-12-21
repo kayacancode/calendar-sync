@@ -19,7 +19,6 @@ _COLOR_BY_LABEL = {
     "personal": "3",    # Grape
     "forever22": "5",   # Banana
     "betaworks": "10",  # Basil
-    "andus": "9",       # Blueberry
 }
 
 

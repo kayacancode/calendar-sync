@@ -43,7 +43,6 @@ jobs:
           ACCOUNT_PERSONAL: ${{ secrets.ACCOUNT_PERSONAL }}
           ACCOUNT_FOREVER22: ${{ secrets.ACCOUNT_FOREVER22 }}
           ACCOUNT_BETAWORKS: ${{ secrets.ACCOUNT_BETAWORKS }}
-          ACCOUNT_ANDUS: ${{ secrets.ACCOUNT_ANDUS }}
         run: |
           printf '%s' "$CREDENTIALS_JSON" > credentials.json
           printf '%s' "$CONFIG_YAML" > config.yaml
@@ -51,7 +50,6 @@ jobs:
           printf '%s' "$ACCOUNT_PERSONAL"  > accounts/personal.json
           printf '%s' "$ACCOUNT_FOREVER22" > accounts/forever22.json
           printf '%s' "$ACCOUNT_BETAWORKS" > accounts/betaworks.json
-          printf '%s' "$ACCOUNT_ANDUS"     > accounts/andus.json
 
       - name: Autolog
         env:
